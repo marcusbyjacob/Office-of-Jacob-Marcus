@@ -119,13 +119,13 @@
         {
           "title": "Custom Butch Pants",
           "slug": "custom-butch-pants",
-          "description": "Description of Custom Butch Pants goes here.",
+          "description": "Inspired by The Butch Manual by Clark Henley, Custom Butch Pants is a pair of jeans built to the specifications of Henley’s chapter on pants, and interpreted for the modern day Butch. Features include: a button fly for easy access; a hammer loop for performative purposes only; a care tag with Henley’s original care instructions; a pocket built to the exact dimensions of a bottle of poppers.",
           "details": [
             "Format",
             "Medium",
             "Details"
           ],
-          "images": []
+          "images": [01.png, 02.png, 03.png, 04.png, 05.png, 06.png, 07.png, 08.png, 09.png]
         },
         {
           "title": "Collection 26",
