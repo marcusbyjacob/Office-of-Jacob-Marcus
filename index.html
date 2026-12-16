@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Office of Jacob Marcus</title>
+<meta name="description" content="Office of Jacob Marcus: independent designer and art director.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" type="image/png" href="assets/horse.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-view="landing">
+
+<header class="top">
+  <h1 class="title">Office of Jacob Marcus</h1>
+  <a class="info" href="#info">Info</a>
+  <nav class="index" aria-label="Projects">
+    <button class="dd" type="button" aria-expanded="false" aria-controls="lists">Work</button>
+    <div class="lists" id="lists"></div>
+  </nav>
+</header>
+
+<!-- Landing view. Text comes from content/site.json -->
+<main id="landing">
+  <div class="intro">
+    <p class="bio" id="bio"></p>
+    <div class="contact" id="contact"></div>
+  </div>
+  <img class="mark" alt="Black ink illustration of a centaur" src="assets/horse.png">
+</main>
+
+<!-- Gallery view. Sections are built from content/projects.json -->
+<div id="gallery" hidden>
+  <div class="track" id="track"></div>
+</div>
+
+<noscript><p style="position:fixed;left:1em;bottom:1em">This site needs JavaScript turned on to display.</p></noscript>
+<script src="js/main.js"></script>
+</body>
+</html>

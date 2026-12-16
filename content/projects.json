@@ -1,0 +1,345 @@
+{
+  "groups": [
+    {
+      "label": "Current Clients",
+      "projects": [
+        {
+          "title": "NYC AIDS Memorial",
+          "slug": "nyc-aids-memorial",
+          "description": "Description of NYC AIDS Memorial goes here.",
+          "details": [
+            "Format",
+            "Medium",
+            "Details"
+          ],
+          "images": []
+        },
+        {
+          "title": "West Side Fest",
+          "slug": "west-side-fest",
+          "description": "Description of West Side Fest goes here.",
+          "details": [
+            "Format",
+            "Medium",
+            "Details"
+          ],
+          "images": []
+        },
+        {
+          "title": "West Side Cultural Network",
+          "slug": "west-side-cultural-network",
+          "description": "Description of West Side Cultural Network goes here.",
+          "details": [
+            "Format",
+            "Medium",
+            "Details"
+          ],
+          "images": []
+        }
+      ]
+    },
+    {
+      "label": "Projects",
+      "projects": [
+        {
+          "title": "PPT Saint Marks",
+          "slug": "ppt-saint-marks",
+          "description": "PPT Saint Marks is a variable typeface reflecting the spatial, physical, and typographic duality of NYC gay bathhouses. Changing the Cruising axis alters multiple characteristics simultaneously, transforming the typeface almost entirely, while untraditional ligatures, contextual alternates, and 3 styles encourage users to explore the entire typeface.",
+          "details": [
+            "Available on RISD Fonts →",
+            "17 x 22 in.",
+            "RISOgraph prints",
+            "gold ink on black paper"
+          ],
+          "images": []
+        },
+        {
+          "title": "Cinderblöck",
+          "slug": "cinderblock",
+          "description": "Description of Cinderblöck goes here.",
+          "details": [
+            "Format",
+            "Medium",
+            "Details"
+          ],
+          "images": []
+        },
+        {
+          "title": "Helvarial",
+          "slug": "helvarial",
+          "description": "Description of Helvarial goes here.",
+          "details": [
+            "Format",
+            "Medium",
+            "Details"
+          ],
+          "images": []
+        },
+        {
+          "title": "32 Masterpieces",
+          "slug": "32-masterpieces",
+          "description": "Description of 32 Masterpieces goes here.",
+          "details": [
+            "Format",
+            "Medium",
+            "Details"
+          ],
+          "images": []
+        },
+        {
+          "title": "Additional Editions",
+          "slug": "additional-editions",
+          "description": "Description of Additional Editions goes here.",
+          "details": [
+            "Format",
+            "Medium",
+            "Details"
+          ],
+          "images": []
+        },
+        {
+          "title": "GULF Lab",
+          "slug": "gulf-lab",
+          "description": "Description of GULF Lab goes here.",
+          "details": [
+            "Format",
+            "Medium",
+            "Details"
+          ],
+          "images": []
+        },
+        {
+          "title": "Betrayal in Graphic Design",
+          "slug": "betrayal-in-graphic-design",
+          "description": "Description of Betrayal in Graphic Design goes here.",
+          "details": [
+            "Format",
+            "Medium",
+            "Details"
+          ],
+          "images": []
+        },
+        {
+          "title": "Custom Butch Pants",
+          "slug": "custom-butch-pants",
+          "description": "Description of Custom Butch Pants goes here.",
+          "details": [
+            "Format",
+            "Medium",
+            "Details"
+          ],
+          "images": []
+        },
+        {
+          "title": "Collection 26",
+          "slug": "collection-26",
+          "description": "Description of Collection 26 goes here.",
+          "details": [
+            "Format",
+            "Medium",
+            "Details"
+          ],
+          "images": []
+        },
+        {
+          "title": "Duane Michals Lecture",
+          "slug": "duane-michals-lecture",
+          "description": "Description of Duane Michals Lecture goes here.",
+          "details": [
+            "Format",
+            "Medium",
+            "Details"
+          ],
+          "images": []
+        },
+        {
+          "title": "RISD Gutter Balls",
+          "slug": "risd-gutter-balls",
+          "description": "Description of RISD Gutter Balls goes here.",
+          "details": [
+            "Format",
+            "Medium",
+            "Details"
+          ],
+          "images": []
+        },
+        {
+          "title": "Laid By",
+          "slug": "laid-by",
+          "description": "Description of Laid By goes here.",
+          "details": [
+            "Format",
+            "Medium",
+            "Details"
+          ],
+          "images": []
+        },
+        {
+          "title": "Working Proof",
+          "slug": "working-proof",
+          "description": "Description of Working Proof goes here.",
+          "details": [
+            "Format",
+            "Medium",
+            "Details"
+          ],
+          "images": []
+        },
+        {
+          "title": "What Makes a Cowboy",
+          "slug": "what-makes-a-cowboy",
+          "description": "Description of What Makes a Cowboy goes here.",
+          "details": [
+            "Format",
+            "Medium",
+            "Details"
+          ],
+          "images": []
+        },
+        {
+          "title": "Sacred Memories",
+          "slug": "sacred-memories",
+          "description": "Description of Sacred Memories goes here.",
+          "details": [
+            "Format",
+            "Medium",
+            "Details"
+          ],
+          "images": []
+        },
+        {
+          "title": "Fridge as Publishing Medium",
+          "slug": "fridge-as-publishing-medium",
+          "description": "Description of Fridge as Publishing Medium goes here.",
+          "details": [
+            "Format",
+            "Medium",
+            "Details"
+          ],
+          "images": []
+        },
+        {
+          "title": "Pilgrimage",
+          "slug": "pilgrimage",
+          "description": "Description of Pilgrimage goes here.",
+          "details": [
+            "Format",
+            "Medium",
+            "Details"
+          ],
+          "images": []
+        },
+        {
+          "title": "Everyday Utopia",
+          "slug": "everyday-utopia",
+          "description": "Description of Everyday Utopia goes here.",
+          "details": [
+            "Format",
+            "Medium",
+            "Details"
+          ],
+          "images": []
+        },
+        {
+          "title": "Provincetown Ads",
+          "slug": "provincetown-ads",
+          "description": "Description of Provincetown Ads goes here.",
+          "details": [
+            "Format",
+            "Medium",
+            "Details"
+          ],
+          "images": []
+        },
+        {
+          "title": "Slippage",
+          "slug": "slippage",
+          "description": "Description of Slippage goes here.",
+          "details": [
+            "Format",
+            "Medium",
+            "Details"
+          ],
+          "images": []
+        },
+        {
+          "title": "Sandplay",
+          "slug": "sandplay",
+          "description": "Description of Sandplay goes here.",
+          "details": [
+            "Format",
+            "Medium",
+            "Details"
+          ],
+          "images": []
+        },
+        {
+          "title": "The Crying of Lot 49",
+          "slug": "the-crying-of-lot-49",
+          "description": "Description of The Crying of Lot 49 goes here.",
+          "details": [
+            "Format",
+            "Medium",
+            "Details"
+          ],
+          "images": []
+        },
+        {
+          "title": "Places by Raya",
+          "slug": "places-by-raya",
+          "description": "Description of Places by Raya goes here.",
+          "details": [
+            "Format",
+            "Medium",
+            "Details"
+          ],
+          "images": []
+        },
+        {
+          "title": "Winner Wine",
+          "slug": "winner-wine",
+          "description": "Description of Winner Wine goes here.",
+          "details": [
+            "Format",
+            "Medium",
+            "Details"
+          ],
+          "images": []
+        },
+        {
+          "title": "The Friendship Band",
+          "slug": "the-friendship-band",
+          "description": "Description of The Friendship Band goes here.",
+          "details": [
+            "Format",
+            "Medium",
+            "Details"
+          ],
+          "images": []
+        },
+        {
+          "title": "Black Flag Poster",
+          "slug": "black-flag-poster",
+          "description": "Description of Black Flag Poster goes here.",
+          "details": [
+            "Format",
+            "Medium",
+            "Details"
+          ],
+          "images": []
+        },
+        {
+          "title": "Signs & Receipts",
+          "slug": "signs-receipts",
+          "description": "Description of Signs & Receipts goes here.",
+          "details": [
+            "Format",
+            "Medium",
+            "Details"
+          ],
+          "images": []
+        }
+      ]
+    }
+  ]
+}
