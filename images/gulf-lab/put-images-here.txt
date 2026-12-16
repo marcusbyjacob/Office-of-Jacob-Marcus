@@ -1,3 +1,0 @@
-Put the images for "GULF Lab" in this folder.
-Then list their file names under this project's "images" in content/projects.json.
-(You can delete this text file once the folder has images in it.)
