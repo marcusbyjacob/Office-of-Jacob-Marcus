@@ -28,8 +28,25 @@
       return r.text();
     }).then(function (text) {
       try { return JSON.parse(text); }
-      catch (e) { throw new Error('There is a typo in ' + path + ': ' + e.message + ' Check for a missing or extra comma, or a missing quote mark.'); }
+      catch (e) {
+        var m = /position (\d+)/.exec(e.message), where = '';
+        if (m) {
+          var at = +m[1];
+          where = ' Near: ' + text.slice(Math.max(0, at - 45), at).replace(/\s+/g, ' ') + ' <<< PROBLEM HERE >>> ' + text.slice(at, at + 45).replace(/\s+/g, ' ') + '.';
+        }
+        throw new Error('There is a typo in ' + path + ': ' + e.message + '.' + where + ' Check for a missing or extra comma, or a missing quote mark.');
+      }
     });
+  }
+
+  var layoutApi = null;   // filled in by init(); keeps the scroll position steady when a panel changes size
+
+  function fitPanel(panel, img) {   // size the frame to the image's own shape once it has loaded
+    var r = img.naturalWidth / img.naturalHeight;
+    if (!isFinite(r) || r <= 0) return;
+    var before = layoutApi && layoutApi.measure(panel);
+    panel.style.setProperty('--r', r.toFixed(5));
+    if (layoutApi) layoutApi.after(panel, before);
   }
 
   function cleanRatio(v) {
@@ -130,9 +147,10 @@
             var panel = el('div', 'panel');
             panel.style.setProperty('--r', cleanRatio(o.ratio));
             var img = new Image();
-            img.src = 'images/' + p.slug + '/' + encodeURI(o.file);
-            img.alt = o.alt || (p.title + ', image ' + (n + 1));
             img.loading = 'lazy'; img.decoding = 'async'; img.draggable = false;
+            img.alt = o.alt || (p.title + ', image ' + (n + 1));
+            if (!o.ratio) img.addEventListener('load', function () { fitPanel(panel, img); });
+            img.src = 'images/' + p.slug + '/' + encodeURI(o.file);
             panel.appendChild(img);
             sec.appendChild(panel);
           });
@@ -230,6 +248,16 @@
         e.preventDefault();
       }
     }, { passive: false });
+
+    layoutApi = {
+      measure: function (pn) { return { start: start(pn), size: size(pn) }; },
+      after: function (pn, b) {
+        if (gallery.hidden) return;
+        var d = size(pn) - b.size;
+        pad();
+        if (d && b.start + b.size <= pos() + 1) setPos(pos() + d);   // panel is off-screen before the view: don't let the view jump
+      }
+    };
 
     window.addEventListener('hashchange', function () { setOpen(false); route(); });
     window.addEventListener('resize', function () { if (!gallery.hidden) pad(); });

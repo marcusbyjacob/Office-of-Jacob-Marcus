@@ -8,6 +8,7 @@
           "slug": "nyc-aids-memorial",
           "description": "Designer for the New York City AIDS Memorial. Redesigned the Memorial’s logo and identity in 2024, and created physical and digital assests for events.",
           "details": [
+            "2022–2026",
             "Executive Director: Dave Harper",
             "Photography provided by the New York City AIDS Memorial"
           ],
@@ -46,7 +47,8 @@
             "Available on RISD Fonts →",
             "17 x 22 in.",
             "RISOgraph prints",
-            "gold ink on black paper"
+            "gold ink on black paper",
+            "2026"
           ],
           "images": []
         },
@@ -125,29 +127,29 @@
             "Medium",
             "Details"
           ],
-          "images": [01.png, 02.png, 03.png, 04.png, 05.png, 06.png, 07.png, 08.png, 09.png]
+          "images": ["01.png", "02.png", "03.png", "04.png", "05.png", "06.png", "07.png", "08.png", "09.png"]
         },
         {
           "title": "Collection 26",
           "slug": "collection-26",
-          "description": "Description of Collection 26 goes here.",
+          "description": "Identity for the RISD Apparel Design Senior Show Collection 26.",
           "details": [
-            "Format",
-            "Medium",
-            "Details"
+            "RISOgraph printed posters and postcards",
+            "Hand-painted typography",
+            "Program printed on newsprint at Linco"
           ],
           "images": []
         },
         {
           "title": "Duane Michals Lecture",
           "slug": "duane-michals-lecture",
-          "description": "Description of Duane Michals Lecture goes here.",
+          "description": "Poster for Duane Michals lecture for the RISD Photography Department.",
           "details": [
-            "Format",
+            "24 x 36 in.",
             "Medium",
             "Details"
           ],
-          "images": []
+          "images": ["01.png"]
         },
         {
           "title": "RISD Gutter Balls",
