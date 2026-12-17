@@ -1,0 +1,12 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Update image list",
+      "type": "shell",
+      "command": "python3 scripts/make-image-list.py",
+      "windows": { "command": "python scripts/make-image-list.py" },
+      "problemMatcher": []
+    }
+  ]
+}

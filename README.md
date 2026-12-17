@@ -11,9 +11,12 @@ css/style.css           the design (you don't need to edit this)
 js/main.js              builds the site from your content (you don't need to edit this)
 
 content/site.json       bio, email, Instagram link, resume link
-content/projects.json   every project: title, description, details, image list
+content/projects.json   every project: title, description, details
+content/images.json     the image list: made automatically, you never edit it
 assets/                 the horse illustration and the resume PDF
 images/<project-name>/  one folder per project, for that project's images
+scripts/make-image-list.py   finds the images in those folders
+.github/workflows/pages.yml  publishes the site and runs the script above
 ```
 
 ---
@@ -29,8 +32,8 @@ images/<project-name>/  one folder per project, for that project's images
    - If your computer won't drag the `.nojekyll` file because it is hidden, don't worry. The site works without it.
 5. Scroll down and click **Commit changes**.
 6. Go to **Settings, then Pages** (left sidebar).
-   - Under *Build and deployment*, set **Source** to **Deploy from a branch**.
-   - Set **Branch** to **main** and the folder to **/ (root)**. Click **Save**.
+   - Under *Build and deployment*, set **Source** to **GitHub Actions**. (This saves by itself.)
+   - Open the **Actions** tab, choose **Publish site**, and click **Run workflow** to publish the first time. After that it runs every time you commit.
 7. Wait one or two minutes and refresh that Settings page. It will show your site's address, which looks like `https://YOUR-USERNAME.github.io/jacob-marcus-site/`.
 
 If you name the repository exactly `YOUR-USERNAME.github.io`, the site lives at `https://YOUR-USERNAME.github.io/` with no extra name.
@@ -100,39 +103,36 @@ with:
 
 ## 3. Adding images to the gallery
 
-There are two steps: upload the pictures, then list their file names.
+Images appear **automatically**. You only put them in the right folder.
 
-**Step A: upload.**
-1. On GitHub, open `images`, then the project's folder (for example `ppt-saint-marks`).
-2. Click **Add file, then Upload files**, drag your images in, and click **Commit changes**.
+1. Name the files in the order you want them shown: `01.jpg`, `02.jpg`, `03.jpg` and so on. (Numbers sort properly, so `02` comes before `10`.)
+2. Put them in `images/<project-slug>/`. The slug is the project's `"slug"` in `content/projects.json`, for example `images/ppt-saint-marks/`.
+3. Commit and push (or upload them on GitHub's website). The site republishes by itself in a minute or two. Watch the repository's **Actions** tab: a green tick means it's live.
 
-**Step B: list them.**
-1. Open `content/projects.json` and click the pencil icon.
-2. Find the project and put the file names in its `images` list, in the order you want them to appear:
+**Previewing in VS Code (Live Server).** GitHub builds the image list when it publishes, so for a local preview run the same step yourself after adding images:
 
-```json
-"images": ["01.jpg", "02.jpg", "03.jpg"]
-```
+- In VS Code: **Terminal → Run Task → Update image list**, or
+- in a terminal in the main folder: `python3 scripts/make-image-list.py` (Windows: `python scripts/make-image-list.py`).
 
-3. Commit the change. The three checkerboard placeholders are replaced by your images.
+It rewrites `content/images.json` and Live Server reloads. That file is listed in `.gitignore`, so it is never committed. GitHub makes its own copy on every publish.
 
-Tips:
-- Use simple file names: lowercase, no spaces, such as `01.jpg`, `02.jpg`. Capitalisation matters: `Poster.JPG` and `poster.jpg` are different files.
-- JPG, PNG and WebP all work. For fast loading, make images about 2000 pixels on the long side and under about 1 MB each.
-- The browser upload accepts up to 100 files at a time and 25 MB per file.
-- Images are not clickable. That is on purpose.
+The script prints a count for each project and warns you about anything it ignored, such as an iPhone `.heic` photo (export it as JPG first), or a folder whose name doesn't match any project's slug.
 
-**Images that aren't 17 x 22.** The gallery is built around a 17 x 22 portrait shape. For an image with a different shape, tell the site its shape by writing it as an object with a `ratio` (width/height):
+Notes:
+- JPG, PNG, WebP, GIF and AVIF are picked up. Each frame takes the shape of its image, shown at full height and uncropped.
+- Capital letters matter on the live site: `Poster.JPG` and `poster.jpg` are different files. The script uses the names exactly as they are on disk.
+- Keep images around 2000 pixels on the long side and under about 1 MB each.
+- **To choose the order yourself, or set `alt` text or a `ratio`:** list the images for that project in `projects.json`. A project with its own list uses it instead of the folder contents:
 
 ```json
 "images": [
   "01.jpg",
-  { "file": "02.jpg", "ratio": "4/3" },
-  { "file": "03.jpg", "ratio": "1/1", "alt": "A short description for screen readers" }
+  { "file": "02.jpg", "alt": "A short description for screen readers" },
+  { "file": "03.jpg", "ratio": "4/3" }
 ]
 ```
 
-Every image takes the full height of the gallery, and its width follows from the ratio. If a ratio is slightly off, the image is trimmed at the edges to fit. `alt` is optional.
+A `ratio` crops the image to that shape. Leave it out to show the whole image.
 
 ---
 
@@ -161,7 +161,7 @@ To undo a mistake, open the file on GitHub, click **History**, open the previous
 
 ## 6. Previewing on your computer (optional)
 
-Double-clicking `index.html` will not work, because browsers block a page from reading the content files that way. If you want to preview before publishing, open a terminal in this folder and run `python3 -m http.server`, then visit http://localhost:8000. Otherwise, just edit on GitHub and check the live site a minute later.
+Double-clicking `index.html` will not work, because browsers block a page from reading the content files that way. Use VS Code's Live Server extension (or run `python3 -m http.server` in this folder and visit http://localhost:8000). After adding images, run the "Update image list" step described in section 3.
 
 ---
 
