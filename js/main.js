@@ -49,6 +49,10 @@
     if (layoutApi) layoutApi.after(panel, before);
   }
 
+  function loadOptional(path) {   // content/images.json is made by scripts/make-image-list.py; fine if it's missing
+    return fetch(path, { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; });
+  }
+
   function cleanRatio(v) {
     if (v == null || v === '') return DEFAULT_RATIO;
     var s = String(v).trim().replace(':', '/');
@@ -121,7 +125,7 @@
     return span;
   }
 
-  function renderGallery(groups) {
+  function renderGallery(groups, auto) {
     var track = document.getElementById('track');
     groups.forEach(function (g) {
       g.projects.forEach(function (p) {
@@ -138,7 +142,7 @@
         }
         sec.appendChild(copy);
 
-        var imgs = p.images || [];
+        var imgs = (p.images && p.images.length) ? p.images : (auto[p.slug] || []);   // a list in projects.json wins; otherwise use the folder's contents
         if (!imgs.length) {                       // no images yet: three checkerboard placeholders
           for (var i = 0; i < 3; i++) sec.appendChild(el('div', 'panel ph'));
         } else {
@@ -267,11 +271,11 @@
     route();
   }
 
-  Promise.all([load('content/site.json'), load('content/projects.json')]).then(function (r) {
+  Promise.all([load('content/site.json'), load('content/projects.json'), loadOptional('content/images.json')]).then(function (r) {
     validate(r[1]);
     renderSite(r[0]);
     renderIndex(r[1].groups);
-    renderGallery(r[1].groups);
+    renderGallery(r[1].groups, r[2] || {});
     init();
   }).catch(function (e) { fail(e.message); });
 })();
