@@ -1,10 +1,13 @@
 # Publishes the site to GitHub Pages every time you push to main.
-# Before publishing it builds content/images.json from the folders in images/.
+# Before publishing it reads the project text from the Google Sheet and builds the image list
+# from the folders in images/. It also runs every hour to pick up edits made in the sheet.
 name: Publish site
 
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: '17 * * * *'   # every hour, so edits to the Google Sheet go live by themselves. Delete these two lines to stop that.
   workflow_dispatch:
 
 permissions:
@@ -25,6 +28,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Get the project text from the Google Sheet
+        run: python3 scripts/build-text.py
 
       - name: Make the image list
         run: python3 scripts/make-image-list.py

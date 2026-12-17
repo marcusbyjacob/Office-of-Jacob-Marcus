@@ -18,7 +18,10 @@ body[data-view="gallery"] .info{color:var(--ink)}
 
 /* ---------- project index ---------- */
 .index{position:absolute;left:0;top:calc(6.4*var(--u));padding-left:calc(1*var(--u));font-size:calc(1.02*var(--u));line-height:calc(1.256*var(--u))}
-.lists{display:grid;grid-template-columns:repeat(5,calc(19.87*var(--u)))}
+.lists{display:grid;grid-template-columns:calc(9.8*var(--u)) repeat(5,calc(17.5*var(--u)))}
+.filter button{display:flex;align-items:center;gap:.5em;font:inherit;line-height:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left;white-space:nowrap}
+.filter button::before{content:"";flex:none;width:.68em;height:.68em;border:1px solid currentColor;border-radius:50%}
+.filter button[aria-checked="true"]::before{background:currentColor}
 .index ul{list-style:none}
 .index .head span{text-decoration:underline;text-underline-offset:.1em;text-decoration-thickness:calc(.07*var(--u))}
 .index a.on{color:var(--paper)}
@@ -61,6 +64,8 @@ body[data-view="gallery"] .info{color:var(--ink)}
   .lists{display:none;grid-template-columns:none;margin:2vw -4vw 0;padding:3vw 4vw 6vw;max-height:calc(100vh - var(--hdr));max-height:calc(100dvh - var(--hdr));overflow-y:auto;overscroll-behavior:contain}
   .top.open .lists{display:block}
   .index ul.gs{margin-top:3vw}
+  .filter{margin-bottom:3vw}
+  .filter button{padding:.25em 0}
   #landing{position:absolute;inset:0;overflow-y:auto;padding:calc(var(--hdr) + var(--push,0px)) 4vw 8vw}
   .intro{position:static}
   .bio,.contact{position:static;width:auto;font-size:6vw;line-height:1.16;margin:0 0 5vw}

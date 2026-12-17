@@ -13,6 +13,7 @@ import json, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 IMAGES = os.path.join(ROOT, 'images')
 PROJECTS = os.path.join(ROOT, 'content', 'projects.json')
+SHEET_DATA = os.path.join(ROOT, 'content', 'sheet-data.json')
 OUT = os.path.join(ROOT, 'content', 'images.json')
 
 PICTURES = {'.jpg', '.jpeg', '.png', '.webp', '.gif', '.avif', '.svg'}
@@ -25,12 +26,14 @@ def natural(name):
 
 
 def known_slugs():
-    try:
-        with open(PROJECTS, encoding='utf-8') as f:
-            data = json.load(f)
-        return {p['slug'] for g in data['groups'] for p in g['projects']}
-    except Exception:
-        return None
+    for path in (SHEET_DATA, PROJECTS):      # the sheet's list wins; projects.json is the fallback
+        try:
+            with open(path, encoding='utf-8') as f:
+                data = json.load(f)
+            return {p['slug'] for g in data['groups'] for p in g['projects']}
+        except Exception:
+            continue
+    return None
 
 
 def main():
@@ -59,7 +62,7 @@ def main():
         if found:
             result[folder] = found
             if slugs is not None and folder not in slugs:
-                warnings.append('images/%s has pictures, but no project in projects.json has the slug "%s". Check the folder name.' % (folder, folder))
+                warnings.append('images/%s has pictures, but no project in the sheet has the slug "%s". Check the folder name.' % (folder, folder))
 
     with open(OUT, 'w', encoding='utf-8') as f:
         json.dump(result, f, indent=2, ensure_ascii=False)

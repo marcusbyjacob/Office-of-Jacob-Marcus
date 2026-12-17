@@ -2,10 +2,23 @@
   "version": "2.0.0",
   "tasks": [
     {
+      "label": "Update text from sheet",
+      "type": "shell",
+      "command": "python3 scripts/build-text.py",
+      "windows": { "command": "python scripts/build-text.py" },
+      "problemMatcher": []
+    },
+    {
       "label": "Update image list",
       "type": "shell",
       "command": "python3 scripts/make-image-list.py",
       "windows": { "command": "python scripts/make-image-list.py" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Update site content",
+      "dependsOn": ["Update text from sheet", "Update image list"],
+      "dependsOrder": "sequence",
       "problemMatcher": []
     }
   ]

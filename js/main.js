@@ -6,6 +6,11 @@
   var MIN_ROWS = 7;   // rows per column in the desktop project index (grows automatically if needed)
   var MAX_COLS = 5;   // columns in the desktop project index
   var DEFAULT_RATIO = '17/22';
+  var filterHandler = null;   // set by init(); called when the All Work / Client Work toggle is used
+
+  function isClient(p) {      // a project is client work if its "workType" is "Client Work"
+    return String(p.workType || '').trim().toLowerCase() === 'client work';
+  }
 
   function el(tag, cls, text) {
     var e = document.createElement(tag);
@@ -53,6 +58,12 @@
     return fetch(path, { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; });
   }
 
+  function loadProjects() {   // content/sheet-data.json (from the Google Sheet) wins; projects.json is the fallback
+    return loadOptional('content/sheet-data.json').then(function (d) {
+      return (d && Array.isArray(d.groups)) ? d : load('content/projects.json');
+    });
+  }
+
   function cleanRatio(v) {
     if (v == null || v === '') return DEFAULT_RATIO;
     var s = String(v).trim().replace(':', '/');
@@ -93,9 +104,33 @@
     }
   }
 
-  function renderIndex(groups) {
+  function buildFilter() {
+    var box = el('div', 'filter');
+    box.setAttribute('role', 'radiogroup');
+    box.setAttribute('aria-label', 'Filter work');
+    [['all', 'All Work'], ['client', 'Client Work']].forEach(function (o) {
+      var b = el('button', null, o[1]);
+      b.type = 'button'; b.setAttribute('role', 'radio'); b.dataset.filter = o[0];
+      b.addEventListener('click', function () { if (filterHandler) filterHandler(o[0]); });
+      box.appendChild(b);
+    });
+    return box;
+  }
+
+  function renderIndex(groups, mode) {
     var lists = document.getElementById('lists');
-    buildColumns(groups).forEach(function (col) {
+    var box = lists.querySelector('.filter');
+    if (!box) { box = buildFilter(); lists.appendChild(box); }
+    [].slice.call(lists.querySelectorAll('ul')).forEach(function (u) { lists.removeChild(u); });
+    [].slice.call(box.querySelectorAll('button')).forEach(function (b) {
+      b.setAttribute('aria-checked', b.dataset.filter === mode ? 'true' : 'false');
+    });
+
+    var shown = groups.map(function (g) {   // in Client Work mode, keep only client projects (and drop empty groups)
+      return { label: g.label, projects: g.projects.filter(function (p) { return mode !== 'client' || isClient(p); }) };
+    }).filter(function (g) { return g.projects.length; });
+
+    buildColumns(shown).forEach(function (col) {
       var ul = el('ul', col.groupStart ? 'gs' : null);
       if (col.head) {
         var h = el('li', 'head');
@@ -131,6 +166,7 @@
       g.projects.forEach(function (p) {
         var sec = el('section', 'sec');
         sec.dataset.slug = p.slug;
+        sec.dataset.client = isClient(p) ? '1' : '0';
         sec.setAttribute('aria-label', p.title);
 
         var copy = el('div', 'copy');
@@ -179,16 +215,17 @@
   }
 
   /* ---------- navigation and gallery behaviour ---------- */
-  function init() {
+  function init(groups) {
     var body = document.body, top = document.querySelector('.top'), btn = document.querySelector('.dd'),
         landing = document.getElementById('landing'), gallery = document.getElementById('gallery'),
         track = document.getElementById('track'), lists = document.getElementById('lists'),
         secs = [].slice.call(track.querySelectorAll('.sec')),
-        links = [].slice.call(document.querySelectorAll('.index a')),
-        mq = window.matchMedia('(max-width:700px)'), activeLink = null;
+        mq = window.matchMedia('(max-width:700px)'), activeLink = null, mode = 'all', currentSlug = null;
 
     function vert() { return mq.matches; }
     function find(slug) { return secs.filter(function (s) { return s.dataset.slug === slug; })[0]; }
+    function vis() { return secs.filter(function (s) { return !s.hidden; }); }   // sections not hidden by the filter
+    function links() { return [].slice.call(lists.querySelectorAll('a')); }
     function start(s) { return vert() ? s.offsetTop : s.offsetLeft; }
     function size(s) { return vert() ? s.offsetHeight : s.offsetWidth; }
     function view() { return vert() ? track.clientHeight : track.clientWidth; }
@@ -198,9 +235,10 @@
     function showView(v) { body.dataset.view = v; landing.hidden = v !== 'landing'; gallery.hidden = v !== 'gallery'; }
     function setOpen(o) { top.classList.toggle('open', o); btn.setAttribute('aria-expanded', o); label(activeLink); }
 
-    function pad() {   // lets the last section scroll all the way to the start position
+    function pad() {   // lets the last visible section scroll all the way to the start position
       track.style.paddingRight = ''; track.style.paddingBottom = '';
-      var p = Math.max(0, view() - padS() - size(secs[secs.length - 1]));
+      var v = vis(); if (!v.length) return;
+      var p = Math.max(0, view() - padS() - size(v[v.length - 1]));
       track.style[vert() ? 'paddingBottom' : 'paddingRight'] = p + 'px';
     }
 
@@ -212,24 +250,43 @@
     }
 
     function sync() {     // highlight the project currently on screen
-      var probe = pos() + view() * 0.25, cur = secs[0];
-      secs.forEach(function (s) { if (start(s) <= probe) cur = s; });
+      var v = vis(); if (!v.length) return;
+      var probe = pos() + view() * 0.25, cur = v[0];
+      v.forEach(function (s) { if (start(s) <= probe) cur = s; });
       var slug = cur.dataset.slug, active = null;
-      links.forEach(function (a) { var on = a.dataset.slug === slug; a.classList.toggle('on', on); if (on) active = a; });
+      currentSlug = slug;
+      links().forEach(function (a) { var on = a.dataset.slug === slug; a.classList.toggle('on', on); if (on) active = a; });
       label(active);
       try { if (location.hash !== '#' + slug) history.replaceState(null, '', '#' + slug); } catch (e) {}
     }
 
+    function applyFilter(m) {   // hide/show gallery sections and rebuild the project list
+      mode = m;
+      secs.forEach(function (s) { s.hidden = m === 'client' && s.dataset.client !== '1'; });
+      renderIndex(groups, mode);
+    }
+
     function go(slug) {
       var s = find(slug); if (!s) return;
+      if (s.hidden) applyFilter('all');   // e.g. a link to a project the current filter hides
       showView('gallery'); pad(); setPos(start(s) - padS()); sync();
     }
 
     function route() {
       var h = location.hash.slice(1);
       if (h && find(h)) go(h);
-      else { showView('landing'); links.forEach(function (a) { a.classList.remove('on'); }); label(null); }
+      else { showView('landing'); links().forEach(function (a) { a.classList.remove('on'); }); label(null); }
     }
+
+    filterHandler = function (m) {
+      if (m === mode) return;
+      applyFilter(m);
+      if (gallery.hidden) { label(null); return; }
+      var cur = find(currentSlug), v = vis();
+      var target = (cur && !cur.hidden) ? cur : v[0];   // stay on the same project if the filter keeps it
+      if (target) go(target.dataset.slug);
+      else { showView('landing'); label(null); }
+    };
 
     function push() {     // on the mobile landing page the open list pushes the content down
       var m = parseFloat(getComputedStyle(lists).marginTop) || 0;
@@ -237,7 +294,10 @@
     }
 
     btn.addEventListener('click', function () { setOpen(!top.classList.contains('open')); });
-    links.forEach(function (a) { a.addEventListener('click', function () { setOpen(false); go(a.dataset.slug); }); });
+    lists.addEventListener('click', function (e) {
+      var a = e.target.closest ? e.target.closest('a') : null;
+      if (a && a.dataset.slug) { setOpen(false); go(a.dataset.slug); }
+    });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
 
     var raf = 0;
@@ -271,11 +331,11 @@
     route();
   }
 
-  Promise.all([load('content/site.json'), load('content/projects.json'), loadOptional('content/images.json')]).then(function (r) {
+  Promise.all([load('content/site.json'), loadProjects(), loadOptional('content/images.json')]).then(function (r) {
     validate(r[1]);
     renderSite(r[0]);
-    renderIndex(r[1].groups);
+    renderIndex(r[1].groups, 'all');
     renderGallery(r[1].groups, r[2] || {});
-    init();
+    init(r[1].groups);
   }).catch(function (e) { fail(e.message); });
 })();
